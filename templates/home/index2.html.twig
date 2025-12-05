@@ -1,0 +1,281 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ESPRIT - Gestion des Candidatures de Mobilité{% endblock %}
+
+{% block body %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Gestion des Candidatures de Mobilité
+                </h1>
+                <p class="lead mb-4">
+                    Découvrez et postulez aux meilleures opportunités de mobilité internationale. 
+                    ESPRIT vous accompagne dans votre parcours académique à l'étranger.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if not app.user %}
+                        <a href="{{ path('app_register') }}" class="btn btn-light btn-lg px-4">
+                            <i class="bi bi-person-plus me-2"></i>
+                            S'inscrire
+                        </a>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Se connecter
+                        </a>
+                    {% else %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('app_login') }}" class="btn btn-light btn-lg px-4" onclick="return confirm('Vous devez être connecté en tant qu\'administrateur pour accéder au dashboard admin.')">
+                                <i class="bi bi-speedometer2 me-2"></i>
+                                Dashboard Admin
+                            </a>
+                        {% else %}
+                            <a href="{{ path('app_login') }}" class="btn btn-light btn-lg px-4" onclick="return confirm('Vous devez être connecté pour accéder à votre espace étudiant.')">
+                                <i class="bi bi-speedometer2 me-2"></i>
+                                Mon Espace
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                    <a href="#offres" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-briefcase me-2"></i>
+                        Voir les offres
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{{ asset('images/hero-illustration.svg') }}" alt="Mobilité Internationale" class="img-fluid" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-primary">Pourquoi choisir notre plateforme ?</h2>
+            <p class="lead text-muted">Une solution complète pour gérer vos candidatures de mobilité</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-search display-6"></i>
+                        </div>
+                        <h4 class="card-title">Découverte d'Offres</h4>
+                        <p class="card-text">
+                            Explorez un large éventail d'opportunités de mobilité dans des universités partenaires du monde entier.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-send-check display-6"></i>
+                        </div>
+                        <h4 class="card-title">Candidature Simplifiée</h4>
+                        <p class="card-text">
+                            Postulez facilement aux offres qui vous intéressent avec un processus de candidature intuitif et rapide.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-graph-up display-6"></i>
+                        </div>
+                        <h4 class="card-title">Suivi en Temps Réel</h4>
+                        <p class="card-text">
+                            Suivez l'état de vos candidatures en temps réel et recevez des notifications sur les mises à jour importantes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section bg-light py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number display-4 fw-bold text-primary">150+</div>
+                    <div class="stat-label text-muted">Offres de Mobilité</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number display-4 fw-bold text-success">25+</div>
+                    <div class="stat-label text-muted">Universités Partenaires</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number display-4 fw-bold text-info">500+</div>
+                    <div class="stat-label text-muted">Étudiants Satisfaits</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number display-4 fw-bold text-warning">95%</div>
+                    <div class="stat-label text-muted">Taux de Réussite</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works py-5" id="offres">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-primary">Comment ça marche ?</h2>
+            <p class="lead text-muted">3 étapes simples pour commencer votre aventure</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="step-item">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">1</span>
+                    </div>
+                    <h4>Créez votre compte</h4>
+                    <p class="text-muted">Inscrivez-vous en tant qu'étudiant et complétez votre profil académique</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="step-item">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">2</span>
+                    </div>
+                    <h4>Explorez les offres</h4>
+                    <p class="text-muted">Parcourez les offres disponibles et trouvez celles qui correspondent à vos aspirations</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="step-item">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">3</span>
+                    </div>
+                    <h4>Postulez et suivez</h4>
+                    <p class="text-muted">Soumettez votre candidature et suivez son évolution en temps réel</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-4">Prêt à commencer votre aventure ?</h2>
+        <p class="lead mb-4">
+            Rejoignez des milliers d'étudiants qui ont déjà transformé leur parcours académique grâce à la mobilité internationale.
+        </p>
+        {% if not app.user %}
+            <a href="{{ path('app_register') }}" class="btn btn-light btn-lg px-5">
+                <i class="bi bi-rocket me-2"></i>
+                Commencer maintenant
+            </a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn btn-light btn-lg px-5" onclick="return confirm('Vous devez être connecté pour voir les offres.')">
+                <i class="bi bi-briefcase me-2"></i>
+                Voir les offres
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Footer Info Section -->
+<section class="footer-info py-4 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5 class="text-primary">À propos d'ESPRIT</h5>
+                <p class="text-muted">
+                    ESPRIT est une école supérieure privée d'ingénierie et de technologies, 
+                    reconnue pour l'excellence de sa formation et ses partenariats internationaux.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="text-primary">Contact</h5>
+                <p class="text-muted">
+                    <i class="bi bi-geo-alt me-2"></i> Tunis, Tunisie<br>
+                    <i class="bi bi-envelope me-2"></i> contact@esprit.tn<br>
+                    <i class="bi bi-telephone me-2"></i> +216 XX XXX XXX
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .feature-icon {
+        transition: transform 0.3s ease;
+    }
+    
+    .card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+    
+    .stat-item {
+        transition: transform 0.3s ease;
+    }
+    
+    .stat-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    .step-item {
+        transition: transform 0.3s ease;
+    }
+    
+    .step-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    .step-number {
+        transition: transform 0.3s ease;
+    }
+    
+    .step-item:hover .step-number {
+        transform: scale(1.1);
+    }
+    
+    .cta-section {
+        background: linear-gradient(135deg, #0d6efd 0%, #198754 100%);
+    }
+    
+    .btn {
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}

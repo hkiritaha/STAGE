@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="h3 mb-0">Please sign in</h1>
+                </div>
+                <div class="card-body">
+                    <!-- Regular Login Form -->
+                    <form method="post">
+                        {% if error %}
+                            <div class="alert alert-danger">
+                                {% if error.messageKey == 'Invalid credentials.' %}
+                                    Invalid email or password. Please try again.
+                                {% else %}
+                                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        <div class="form-group">
+                            <label for="inputEmail">Email</label>
+                            <input type="email" value="{{ last_username }}" name="_username" id="inputEmail" class="form-control" required autofocus>
+                        </div>
+
+                        <div class="form-group mt-3">
+                            <label for="inputPassword">Password</label>
+                            <input type="password" name="_password" id="inputPassword" class="form-control" required>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <button class="btn btn-lg btn-primary mt-3 w-100" type="submit">Sign in</button>
+                    </form>
+                    
+                    <!-- Registration Link -->
+                    <div class="text-center mt-4">
+                        <p class="mb-0">
+                            Pas encore de compte ? 
+                            <a href="{{ path('app_register') }}" class="btn btn-outline-success">
+                                <i class="bi bi-person-plus me-2"></i>
+                                S'inscrire
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <!-- Test Users Creation -->
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle me-2"></i>Need Test Accounts?</h6>
+                        <p class="mb-2">Click the button below to create test accounts for both student and admin roles.</p>
+                        <a href="{{ path('app_create_test_users') }}" class="btn btn-info btn-sm">
+                            <i class="bi bi-plus-circle me-2"></i>Create Test Users
+                        </a>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="bi bi-lightbulb me-1"></i>
+                            <strong>Test Accounts (after creation):</strong><br>
+                            • Étudiant: "test@student.com" / "password123"<br>
+                            • Admin: "admin@test.com" / "password123"
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

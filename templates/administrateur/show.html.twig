@@ -1,0 +1,233 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de l'Administrateur{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="bi bi-person-badge me-2 text-info"></i>
+                        Détails de l'Administrateur
+                    </h1>
+                    <p class="text-muted mb-0">Informations complètes sur l'administrateur {{ administrateur.prenom }} {{ administrateur.nom }}</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_administrateur_edit', {'id': administrateur.id}) }}" class="btn btn-warning">
+                        <i class="bi bi-pencil me-2"></i>
+                        Modifier
+                    </a>
+                    <a href="{{ path('app_administrateur_index') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Information Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-gradient-info text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Informations Personnelles
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <tbody>
+                                <tr>
+                                    <th class="bg-light text-dark" style="width: 200px;">
+                                        <i class="bi bi-hash me-2"></i>Identifiant
+                                    </th>
+                                    <td>
+                                        <span class="badge bg-secondary fs-6">#{{ administrateur.id }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light text-dark">
+                                        <i class="bi bi-person me-2"></i>Nom Complet
+                                    </th>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-lg me-3">
+                                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 60px; height: 60px;">
+                                                    <i class="bi bi-person-fill fs-4"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-1">{{ administrateur.prenom }} {{ administrateur.nom }}</h5>
+                                                <small class="text-muted">Administrateur du système</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light text-dark">
+                                        <i class="bi bi-envelope me-2"></i>Adresse Email
+                                    </th>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-envelope me-2 text-muted"></i>
+                                            <a href="mailto:{{ administrateur.email }}" class="text-decoration-none fs-6">
+                                                {{ administrateur.email }}
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light text-dark">
+                                        <i class="bi bi-shield me-2"></i>Rôles & Permissions
+                                    </th>
+                                    <td>
+                                        {% if administrateur.roles and administrateur.roles|length > 0 %}
+                                            {% for role in administrateur.roles %}
+                                                <span class="badge bg-success me-2 fs-6">
+                                                    <i class="bi bi-shield-check me-1"></i>
+                                                    {{ role }}
+                                                </span>
+                                            {% endfor %}
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark fs-6">
+                                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                                Aucun rôle défini
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="row">
+                <!-- Edit Card -->
+                <div class="col-md-6 mb-3">
+                    <div class="card border-left-warning shadow h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-pencil-square fa-3x text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Modifier</h5>
+                            <p class="card-text text-muted">Modifiez les informations de cet administrateur</p>
+                            <a href="{{ path('app_administrateur_edit', {'id': administrateur.id}) }}" class="btn btn-warning">
+                                <i class="bi bi-pencil me-2"></i>
+                                Modifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Card -->
+                <div class="col-md-6 mb-3">
+                    <div class="card border-left-danger shadow h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-file-earmark-pdf fa-3x text-danger"></i>
+                            </div>
+                            <h5 class="card-title">Générer PDF</h5>
+                            <p class="card-text text-muted">Téléchargez les informations au format PDF</p>
+                            <a href="{{ path('app_administrateur_pdf', {'id': administrateur.id}) }}" class="btn btn-danger" target="_blank">
+                                <i class="bi bi-download me-2"></i>
+                                Télécharger PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Section -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h6 class="mb-0">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Zone de Danger
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-danger">Supprimer l'administrateur</h6>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-exclamation-circle me-1"></i>
+                                Cette action est irréversible et supprimera définitivement l'administrateur du système.
+                            </p>
+                        </div>
+                        <div>
+                            {{ include('administrateur/_delete_form.html.twig') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+.bg-gradient-info {
+    background: linear-gradient(135deg, #36b9cc 0%, #1cc88a 100%);
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+
+.border-left-danger {
+    border-left: 0.25rem solid #e74a3b !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.avatar-lg {
+    width: 60px;
+    height: 60px;
+}
+
+.fs-4 {
+    font-size: 1.5rem !important;
+}
+
+.fs-6 {
+    font-size: 1rem !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.table th {
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.badge {
+    font-size: 0.875rem;
+    padding: 0.5em 0.75em;
+}
+</style>
+{% endblock %}

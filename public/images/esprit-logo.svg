@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120">
+  <!-- Background -->
+  <rect width="300" height="120" fill="white"/>
+  
+  <!-- Main Logo Text "esprit" -->
+  <text x="20" y="45" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#212529">esp</text>
+  <text x="75" y="45" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#6c757d">rit</text>
+  
+  <!-- Red Triangle (dot above 'i') -->
+  <polygon points="85,25 90,35 80,35" fill="#dc3545"/>
+  
+  <!-- Slogan "Se former autrement" -->
+  <text x="20" y="65" font-family="Arial, sans-serif" font-size="14" fill="#212529">Se former autrement</text>
+  
+  <!-- Red Banner with Full Name -->
+  <rect x="20" y="75" width="260" height="35" fill="#dc3545" rx="4"/>
+  <text x="150" y="95" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle">ÉCOLE SUPÉRIEURE PRIVÉE D'INGÉNIERIE ET DE TECHNOLOGIES</text>
+</svg>
+

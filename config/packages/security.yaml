@@ -1,0 +1,49 @@
+security:
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\Etudiant
+                property: email
+        admin_user_provider:
+            entity:
+                class: App\Entity\Administrateur
+                property: email
+        chain_provider:
+            chain:
+                providers: [app_user_provider, admin_user_provider]
+
+    password_hashers:
+        App\Entity\Etudiant:
+            algorithm: auto
+        App\Entity\Administrateur:
+            algorithm: auto
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: chain_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                username_parameter: _username
+                password_parameter: _password
+                default_target_path: /
+                always_use_default_target_path: false
+            logout:
+                path: app_logout
+                target: app_login
+
+    access_control:
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
+        - { path: ^/create-test-users, roles: PUBLIC_ACCESS }
+        - { path: ^/access-denied, roles: PUBLIC_ACCESS }
+        - { path: ^/unauthorized, roles: PUBLIC_ACCESS }
+        - { path: ^/etudiant, roles: ROLE_USER }
+        - { path: ^/administrateur, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/, roles: PUBLIC_ACCESS }

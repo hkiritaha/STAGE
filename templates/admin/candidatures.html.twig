@@ -1,0 +1,319 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Candidatures{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-0 text-gray-800">
+                        <i class="bi bi-list-check me-3 text-primary"></i>
+                        Gestion des Candidatures
+                    </h1>
+                    <p class="text-muted mb-0">Gérez toutes les candidatures des étudiants</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_admin_dashboard') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Retour au Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <form method="get" class="row align-items-end">
+                        <div class="col-md-4">
+                            <label for="statut" class="form-label fw-bold">Filtrer par Statut</label>
+                            <select name="statut" id="statut" class="form-select" onchange="this.form.submit()">
+                                <option value="">Tous les statuts</option>
+                                <option value="En attente" {{ currentStatut == 'En attente' ? 'selected' : '' }}>En attente</option>
+                                <option value="Acceptée" {{ currentStatut == 'Acceptée' ? 'selected' : '' }}>Acceptée</option>
+                                <option value="Refusée" {{ currentStatut == 'Refusée' ? 'selected' : '' }}>Refusée</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Actions</label>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-funnel me-2"></i>
+                                    Filtrer
+                                </button>
+                                <a href="{{ path('app_admin_candidatures') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>
+                                    Réinitialiser
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="d-flex align-items-center justify-content-md-end">
+                                <span class="text-muted me-3">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    {{ total }} candidature(s) trouvée(s)
+                                </span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidatures Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-table me-2"></i>
+                        Liste des Candidatures
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>Offre de Mobilité</th>
+                                    <th>Date Candidature</th>
+                                    <th>Statut</th>
+                                    <th>Date Réponse</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for candidature in candidatures %}
+                                <tr class="candidature-row" data-statut="{{ candidature.statut }}">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-placeholder me-3">
+                                                <i class="bi bi-person"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">{{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }}</div>
+                                                <small class="text-muted">{{ candidature.etudiant.email }}</small>
+                                                <div class="text-muted">
+                                                    <i class="bi bi-building me-1"></i>
+                                                    {{ candidature.etudiant.classeActuelle ?: 'Non spécifiée' }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                                                         <td>
+                                         <div class="fw-bold">{{ candidature.offre.titre }}</div>
+                                         <small class="text-muted">
+                                             <i class="bi bi-building me-1"></i>
+                                             {{ candidature.offre.universitePartenaire.nom }}
+                                         </small>
+                                         <div class="text-muted">
+                                             <i class="bi bi-geo-alt me-1"></i>
+                                             {{ candidature.offre.universitePartenaire.pays }}
+                                         </div>
+                                         <div class="text-muted">
+                                             <i class="bi bi-calendar-event me-1"></i>
+                                             Date limite: {{ candidature.offre.dateLimite ? candidature.offre.dateLimite|date('d/m/Y') : 'Non définie' }}
+                                         </div>
+                                     </td>
+                                    <td>
+                                        <div class="fw-bold">{{ candidature.dateCandidature|date('d/m/Y') }}</div>
+                                        <small class="text-muted">{{ candidature.dateCandidature|date('H:i') }}</small>
+                                    </td>
+                                    <td>
+                                        {% if candidature.statut == 'En attente' %}
+                                            <span class="badge bg-warning fs-6">
+                                                <i class="bi bi-clock me-1"></i>En attente
+                                            </span>
+                                        {% elseif candidature.statut == 'Acceptée' %}
+                                            <span class="badge bg-success fs-6">
+                                                <i class="bi bi-check-circle me-1"></i>Acceptée
+                                            </span>
+                                        {% elseif candidature.statut == 'Refusée' %}
+                                            <span class="badge bg-danger fs-6">
+                                                <i class="bi bi-x-circle me-1"></i>Refusée
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                                                         <td>
+                                         <span class="text-muted">-</span>
+                                     </td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ path('app_admin_candidature_voir', {'id': candidature.id}) }}" class="btn btn-outline-info" title="Voir les détails">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            
+                                            {% if candidature.statut == 'En attente' %}
+                                            <form method="post" action="{{ path('app_admin_candidature_accepter', {'id': candidature.id}) }}" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-success" title="Accepter" onclick="return confirm('Êtes-vous sûr de vouloir accepter cette candidature ?')">
+                                                    <i class="bi bi-check-lg"></i>
+                                                </button>
+                                            </form>
+                                            <form method="post" action="{{ path('app_admin_candidature_refuser', {'id': candidature.id}) }}" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-danger" title="Refuser" onclick="return confirm('Êtes-vous sûr de vouloir refuser cette candidature ?')">
+                                                    <i class="bi bi-x-lg"></i>
+                                                </button>
+                                            </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-5">
+                                        <div class="empty-state">
+                                            <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+                                            <h4 class="text-muted">Aucune candidature trouvée</h4>
+                                            <p class="text-muted mb-0">
+                                                {% if currentStatut %}
+                                                    Aucune candidature avec le statut "{{ currentStatut }}" n'a été trouvée.
+                                                {% else %}
+                                                    Aucune candidature n'a été soumise pour le moment.
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if totalPages > 1 %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-center">
+                <nav aria-label="Pagination des candidatures">
+                    <ul class="pagination">
+                        {% if currentPage > 1 %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ path('app_admin_candidatures', {'page': currentPage - 1, 'statut': currentStatut}) }}">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                        
+                        {% for page in range(1, totalPages) %}
+                        <li class="page-item {{ page == currentPage ? 'active' : '' }}">
+                            <a class="page-link" href="{{ path('app_admin_candidatures', {'page': page, 'statut': currentStatut}) }}">
+                                {{ page }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                        
+                        {% if currentPage < totalPages %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ path('app_admin_candidatures', {'page': currentPage + 1, 'statut': currentStatut}) }}">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Custom CSS -->
+<style>
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.avatar-placeholder {
+    width: 45px;
+    height: 45px;
+    background: #e3e6f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #858796;
+    font-size: 1.2rem;
+}
+
+.candidature-row {
+    transition: background-color 0.2s ease;
+}
+
+.candidature-row:hover {
+    background-color: #f8f9fa;
+}
+
+.badge {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.empty-state {
+    padding: 2rem 1rem;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.btn-group-sm .btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.pagination .page-link {
+    color: #4e73df;
+    border-color: #e3e6f0;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #4e73df;
+    border-color: #4e73df;
+}
+
+.pagination .page-link:hover {
+    color: #2e59d9;
+    background-color: #eaecf4;
+    border-color: #e3e6f0;
+}
+</style>
+
+<!-- JavaScript for Enhanced Functionality -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-submit form when status filter changes
+    const statutSelect = document.getElementById('statut');
+    if (statutSelect) {
+        statutSelect.addEventListener('change', function() {
+            this.form.submit();
+        });
+    }
+    
+    // Add row highlighting based on status
+    const candidatureRows = document.querySelectorAll('.candidature-row');
+    candidatureRows.forEach(row => {
+        const statut = row.dataset.statut;
+        if (statut === 'En attente') {
+            row.style.borderLeft = '4px solid #f6c23e';
+        } else if (statut === 'Acceptée') {
+            row.style.borderLeft = '4px solid #1cc88a';
+        } else if (statut === 'Refusée') {
+            row.style.borderLeft = '4px solid #e74a3b';
+        }
+    });
+});
+</script>
+{% endblock %}

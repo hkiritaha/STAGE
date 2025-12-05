@@ -1,0 +1,191 @@
+{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-4">
+                {{ form_label(form.nom, 'Nom *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.nom, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'Entrez le nom de famille',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.nom) }}
+                <div class="form-text">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Le nom de famille de l'administrateur
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="form-group mb-4">
+                {{ form_label(form.prenom, 'Prénom *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.prenom, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'Entrez le prénom',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.prenom) }}
+                <div class="form-text">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Le prénom de l'administrateur
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-4">
+                {{ form_label(form.email, 'Adresse Email *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.email, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'exemple@email.com',
+                        'type': 'email',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.email) }}
+                <div class="form-text">
+                    <i class="bi bi-envelope me-1"></i>
+                    L'email doit être unique dans le système
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="form-group mb-4">
+                {{ form_label(form.password, 'Mot de passe *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                <div class="input-group">
+                    {{ form_widget(form.password, {
+                        'attr': {
+                            'class': 'form-control form-control-lg',
+                            'placeholder': 'Entrez le mot de passe',
+                            'type': 'password',
+                            'required': 'required',
+                            'id': 'passwordInput'
+                        }
+                    }) }}
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+                {{ form_errors(form.password) }}
+                <div class="form-text">
+                    <i class="bi bi-shield-lock me-1"></i>
+                    Le mot de passe sera chiffré automatiquement
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+        <div class="text-muted">
+            <small>
+                <i class="bi bi-asterisk me-1 text-danger"></i>
+                Champs obligatoires
+            </small>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="reset" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Réinitialiser
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle me-2"></i>
+                {{ button_label|default('Enregistrer') }}
+            </button>
+        </div>
+    </div>
+{{ form_end(form) }}
+
+<!-- Password Toggle Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('passwordInput');
+    const eyeIcon = document.getElementById('eyeIcon');
+    
+    if (togglePassword && passwordInput && eyeIcon) {
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle icon
+            if (type === 'password') {
+                eyeIcon.classList.remove('bi-eye-slash');
+                eyeIcon.classList.add('bi-eye');
+            } else {
+                eyeIcon.classList.remove('bi-eye');
+                eyeIcon.classList.add('bi-eye-slash');
+            }
+        });
+    }
+    
+    // Form validation
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+    });
+});
+</script>
+
+<!-- Custom CSS -->
+<style>
+.form-control-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: 2px solid #e3e6f0;
+    transition: all 0.2s ease;
+}
+
+.form-control-lg:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+.form-label {
+    color: #5a5c69;
+    margin-bottom: 0.5rem;
+}
+
+.form-text {
+    color: #858796;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+}
+
+.border-top {
+    border-top: 1px solid #e3e6f0 !important;
+}
+
+.input-group .btn {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.input-group .form-control {
+    border-right: none;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+</style>

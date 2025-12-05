@@ -1,0 +1,445 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Administrateur{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4 animate-fade-in-up">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-0 text-gray-800">
+                        <i class="bi bi-speedometer2 me-3 text-primary"></i>
+                        Dashboard Administrateur
+                    </h1>
+                    <p class="text-muted mb-0">Vue d'ensemble de votre plateforme de mobilité internationale</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_admin_candidatures') }}" class="btn btn-primary hover-lift">
+                        <i class="bi bi-list-check me-2"></i>
+                        Gérer les Candidatures
+                    </a>
+                    <a href="{{ path('app_offremobilite_index') }}" class="btn btn-outline-primary hover-lift">
+                        <i class="bi bi-briefcase me-2"></i>
+                        Offres de Mobilité
+                    </a>
+                    <a href="{{ path('app_test_create_data') }}" class="btn btn-success hover-lift">
+                        <i class="bi bi-database-add me-2"></i>
+                        Créer Données Test
+                    </a>
+                    <a href="{{ path('app_test_create_candidatures') }}" class="btn btn-info hover-lift">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Ajouter Candidatures
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <!-- Total Offres -->
+        <div class="col-xl-3 col-md-6 mb-4 animate-slide-in-left">
+            <div class="card border-left-primary shadow h-100 py-2 hover-lift">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                <i class="bi bi-briefcase me-1"></i>
+                                Total Offres
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ totalOffres }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-briefcase fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Candidatures en Attente -->
+        <div class="col-xl-3 col-md-6 mb-4 animate-slide-in-left" style="animation-delay: 0.1s;">
+            <div class="card border-left-warning shadow h-100 py-2 hover-lift">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                <i class="bi bi-clock me-1"></i>
+                                Candidatures en Attente
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ candidaturesEnAttente }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Candidatures -->
+        <div class="col-xl-3 col-md-6 mb-4 animate-slide-in-left" style="animation-delay: 0.2s;">
+            <div class="card border-left-success shadow h-100 py-2 hover-lift">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                <i class="bi bi-people me-1"></i>
+                                Total Candidatures
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ totalCandidatures }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-people fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Universités Partenaires -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                <i class="bi bi-building me-1"></i>
+                                Universités Partenaires
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ totalUniversites }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-building fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mb-4">
+        <!-- Candidatures par Statut -->
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-pie-chart me-2"></i>
+                        Répartition des Candidatures
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="candidaturesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Candidatures par Mois -->
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-graph-up me-2"></i>
+                        Candidatures par Mois
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Statistics -->
+    <div class="row mb-4">
+        <!-- Offres Actives vs Expirées -->
+        <div class="col-xl-6 col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Statut des Offres
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 text-center">
+                            <div class="stat-item-success">
+                                <div class="stat-number text-success">{{ offresActives }}</div>
+                                <div class="stat-label">Offres Actives</div>
+                            </div>
+                        </div>
+                        <div class="col-6 text-center">
+                            <div class="stat-item-danger">
+                                <div class="stat-number text-danger">{{ offresExpirees }}</div>
+                                <div class="stat-label">Offres Expirées</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Candidatures Acceptées vs Refusées -->
+        <div class="col-xl-6 col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Décisions sur les Candidatures
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 text-center">
+                            <div class="stat-item-success">
+                                <div class="stat-number text-success">{{ candidaturesAcceptees }}</div>
+                                <div class="stat-label">Acceptées</div>
+                            </div>
+                        </div>
+                        <div class="col-6 text-center">
+                            <div class="stat-item-danger">
+                                <div class="stat-number text-danger">{{ candidaturesRefusees }}</div>
+                                <div class="stat-label">Refusées</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Candidatures -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Candidatures Récentes
+                    </h6>
+                    <a href="{{ path('app_admin_candidatures') }}" class="btn btn-primary btn-sm">
+                        Voir Toutes
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>Offre</th>
+                                    <th>Date Candidature</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for candidature in candidaturesRecentes %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-placeholder me-3">
+                                                <i class="bi bi-person"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">{{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }}</div>
+                                                <small class="text-muted">{{ candidature.etudiant.email }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                                                         <td>
+                                         <div class="fw-bold">{{ candidature.offre.titre }}</div>
+                                         <small class="text-muted">{{ candidature.offre.universitePartenaire.nom }}</small>
+                                     </td>
+                                    <td>{{ candidature.dateCandidature|date('d/m/Y H:i') }}</td>
+                                    <td>
+                                        {% if candidature.statut == 'En attente' %}
+                                            <span class="badge bg-warning">En attente</span>
+                                        {% elseif candidature.statut == 'Acceptée' %}
+                                            <span class="badge bg-success">Acceptée</span>
+                                        {% elseif candidature.statut == 'Refusée' %}
+                                            <span class="badge bg-danger">Refusée</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ path('app_admin_candidature_voir', {'id': candidature.id}) }}" class="btn btn-outline-info" title="Voir">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            {% if candidature.statut == 'En attente' %}
+                                            <form method="post" action="{{ path('app_admin_candidature_accepter', {'id': candidature.id}) }}" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-success" title="Accepter" onclick="return confirm('Accepter cette candidature ?')">
+                                                    <i class="bi bi-check"></i>
+                                                </button>
+                                            </form>
+                                            <form method="post" action="{{ path('app_admin_candidature_refuser', {'id': candidature.id}) }}" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-danger" title="Refuser" onclick="return confirm('Refuser cette candidature ?')">
+                                                    <i class="bi bi-x"></i>
+                                                </button>
+                                            </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                                        Aucune candidature trouvée
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-gray-300 {
+    color: #dddfeb !important;
+}
+
+.stat-item-success, .stat-item-danger {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #f8f9fa;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #858796;
+}
+
+.avatar-placeholder {
+    width: 40px;
+    height: 40px;
+    background: #e3e6f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #858796;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.btn-group-sm .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+</style>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Charts Initialization -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Candidatures par Statut Chart
+    const candidaturesCtx = document.getElementById('candidaturesChart').getContext('2d');
+    new Chart(candidaturesCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['En attente', 'Acceptées', 'Refusées'],
+            datasets: [{
+                data: [{{ candidaturesEnAttente }}, {{ candidaturesAcceptees }}, {{ candidaturesRefusees }}],
+                backgroundColor: ['#f6c23e', '#1cc88a', '#e74a3b'],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Candidatures par Mois Chart
+    const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+    new Chart(monthlyCtx, {
+        type: 'line',
+        data: {
+            labels: [{% for stat in statsParMois %}'{{ stat.month }}'{% if not loop.last %}, {% endif %}{% endfor %}],
+            datasets: [{
+                label: 'Candidatures',
+                data: [{% for stat in statsParMois %}{{ stat.count }}{% if not loop.last %}, {% endif %}{% endfor %}],
+                borderColor: '#4e73df',
+                backgroundColor: 'rgba(78, 115, 223, 0.1)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

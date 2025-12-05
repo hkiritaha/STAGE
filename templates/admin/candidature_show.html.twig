@@ -1,0 +1,376 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la Candidature{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-0 text-gray-800">
+                        <i class="bi bi-file-earmark-text me-3 text-primary"></i>
+                        Détails de la Candidature
+                    </h1>
+                    <p class="text-muted mb-0">Informations complètes sur la candidature de l'étudiant</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_admin_candidatures') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Retour à la Liste
+                    </a>
+                    {% if candidature.statut == 'En attente' %}
+                    <form method="post" action="{{ path('app_admin_candidature_accepter', {'id': candidature.id}) }}" class="d-inline">
+                        <button type="submit" class="btn btn-success" onclick="return confirm('Êtes-vous sûr de vouloir accepter cette candidature ?')">
+                            <i class="bi bi-check-lg me-2"></i>
+                            Accepter
+                        </button>
+                    </form>
+                    <form method="post" action="{{ path('app_admin_candidature_refuser', {'id': candidature.id}) }}" class="d-inline">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir refuser cette candidature ?')">
+                            <i class="bi bi-x-lg me-2"></i>
+                            Refuser
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Banner -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-{{ candidature.statut == 'En attente' ? 'warning' : (candidature.statut == 'Acceptée' ? 'success' : 'danger') }} d-flex align-items-center" role="alert">
+                <div class="me-3">
+                    {% if candidature.statut == 'En attente' %}
+                        <i class="bi bi-clock display-6"></i>
+                    {% elseif candidature.statut == 'Acceptée' %}
+                        <i class="bi bi-check-circle display-6"></i>
+                    {% elseif candidature.statut == 'Refusée' %}
+                        <i class="bi bi-x-circle display-6"></i>
+                    {% endif %}
+                </div>
+                <div class="flex-grow-1">
+                    <h4 class="alert-heading mb-1">
+                        Statut: {{ candidature.statut }}
+                    </h4>
+                    <p class="mb-0">
+                        {% if candidature.statut == 'En attente' %}
+                            Cette candidature est en attente de décision administrative.
+                                                 {% elseif candidature.statut == 'Acceptée' %}
+                             Cette candidature a été acceptée.
+                         {% elseif candidature.statut == 'Refusée' %}
+                             Cette candidature a été refusée.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Information -->
+    <div class="row">
+        <!-- Student Information -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-person me-2"></i>
+                        Informations de l'Étudiant
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="student-profile text-center mb-4">
+                        <div class="avatar-large mb-3">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h4 class="mb-1">{{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }}</h4>
+                        <p class="text-muted mb-0">{{ candidature.etudiant.email }}</p>
+                    </div>
+                    
+                    <div class="student-details">
+                        <div class="detail-item">
+                            <i class="bi bi-building text-primary me-2"></i>
+                            <strong>Classe actuelle:</strong>
+                            <span>{{ candidature.etudiant.classeActuelle ?: 'Non spécifiée' }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-graph-up text-primary me-2"></i>
+                            <strong>Moyenne générale:</strong>
+                            <span>{{ candidature.etudiant.moyenneGenerale ?: 'Non spécifiée' }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-building text-primary me-2"></i>
+                            <strong>Département:</strong>
+                            <span>{{ candidature.etudiant.departement ?: 'Non spécifié' }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-gear text-primary me-2"></i>
+                            <strong>Option:</strong>
+                            <span>{{ candidature.etudiant.option ?: 'Non spécifiée' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobility Offer Information -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-gradient-success text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-briefcase me-2"></i>
+                        Offre de Mobilité
+                    </h5>
+                </div>
+                <div class="card-body">
+                                         <h4 class="mb-3">{{ candidature.offre.titre }}</h4>
+                     
+                     <div class="offer-details">
+                         <div class="detail-item">
+                             <i class="bi bi-building text-success me-2"></i>
+                             <strong>Université:</strong>
+                             <span>{{ candidature.offre.universitePartenaire.nom }}</span>
+                         </div>
+                         <div class="detail-item">
+                             <i class="bi bi-geo-alt text-success me-2"></i>
+                             <strong>Pays:</strong>
+                             <span>{{ candidature.offre.universitePartenaire.pays }}</span>
+                         </div>
+                         <div class="detail-item">
+                             <i class="bi bi-calendar-event text-success me-2"></i>
+                             <strong>Date limite:</strong>
+                             <span>{{ candidature.offre.dateLimite ? candidature.offre.dateLimite|date('d/m/Y') : 'Non définie' }}</span>
+                         </div>
+                         <div class="detail-item">
+                             <i class="bi bi-link-45deg text-success me-2"></i>
+                             <strong>Formulaire:</strong>
+                             {% if candidature.offre.lienFormulaire %}
+                                 <a href="{{ candidature.offre.lienFormulaire }}" target="_blank" class="text-decoration-none">
+                                     Accéder au formulaire <i class="bi bi-box-arrow-up-right"></i>
+                                 </a>
+                             {% else %}
+                                 <span class="text-muted">Non disponible</span>
+                             {% endif %}
+                         </div>
+                     </div>
+                     
+                     <div class="mt-4">
+                         <h6 class="fw-bold">Description:</h6>
+                         <p class="text-muted">{{ candidature.offre.description }}</p>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidature Details -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-header bg-gradient-info text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Détails de la Candidature
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <i class="bi bi-calendar-plus text-info me-2"></i>
+                                <strong>Date de candidature:</strong>
+                                <span>{{ candidature.dateCandidature|date('d/m/Y à H:i') }}</span>
+                            </div>
+                        </div>
+                                                 <div class="col-md-6">
+                             <div class="detail-item">
+                                 <i class="bi bi-calendar-check text-info me-2"></i>
+                                 <strong>Date de réponse:</strong>
+                                 <span>En attente</span>
+                             </div>
+                         </div>
+                    </div>
+                    
+                                         <div class="mt-4">
+                         <h6 class="fw-bold">Lettre de motivation:</h6>
+                         <div class="motivation-text">
+                             Non disponible
+                         </div>
+                     </div>
+                     
+                     <div class="mt-4">
+                         <h6 class="fw-bold">Documents joints:</h6>
+                         <div class="documents-list">
+                             Non disponible
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action History -->
+    {% if candidature.statut != 'En attente' %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-header bg-gradient-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Historique des Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-primary">
+                                <i class="bi bi-file-earmark-plus text-white"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Candidature soumise</h6>
+                                <p class="text-muted mb-0">{{ candidature.dateCandidature|date('d/m/Y à H:i') }}</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-{{ candidature.statut == 'Acceptée' ? 'success' : 'danger' }}">
+                                <i class="bi bi-{{ candidature.statut == 'Acceptée' ? 'check' : 'x' }}-circle text-white"></i>
+                            </div>
+                                                         <div class="timeline-content">
+                                 <h6 class="mb-1">Candidature {{ candidature.statut|lower }}</h6>
+                                 <p class="text-muted mb-0">Réponse administrative</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Custom CSS -->
+<style>
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+}
+
+.bg-gradient-secondary {
+    background: linear-gradient(135deg, #858796 0%, #6e707e 100%);
+}
+
+.avatar-large {
+    width: 80px;
+    height: 80px;
+    background: #e3e6f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #858796;
+    font-size: 2rem;
+    margin: 0 auto;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+}
+
+.detail-item i {
+    font-size: 1.2rem;
+    min-width: 24px;
+}
+
+.detail-item strong {
+    margin-right: 0.5rem;
+    min-width: 120px;
+}
+
+.motivation-text {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid #36b9cc;
+    white-space: pre-wrap;
+}
+
+.documents-list {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid #36b9cc;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e3e6f0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2.5rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+}
+
+.timeline-content {
+    margin-left: 1rem;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.alert {
+    border: none;
+    border-radius: 1rem;
+}
+
+.alert i {
+    font-size: 2rem;
+}
+</style>
+{% endblock %}

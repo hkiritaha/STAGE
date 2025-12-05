@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Offre de Mobilité{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="bi bi-briefcase me-2 text-primary"></i>
+                        Créer une nouvelle Offre de Mobilité
+                    </h1>
+                    <p class="text-muted mb-0">Ajoutez une nouvelle opportunité de mobilité internationale pour les étudiants</p>
+                </div>
+                <a href="{{ path('app_offremobilite_index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow border-0">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-globe me-2"></i>
+                        Détails de l'Offre de Mobilité
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {{ include('offremobilite/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Info Card -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-10">
+            <div class="card border-left-info shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Informations importantes
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <ul class="mb-0">
+                                    <li>L'offre sera visible par tous les étudiants éligibles</li>
+                                    <li>La date limite doit être future pour être active</li>
+                                    <li>Le lien du formulaire doit être accessible publiquement</li>
+                                    <li>L'université partenaire doit être configurée</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-lightbulb fa-2x text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-gray-600 {
+    color: #858796 !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+</style>
+{% endblock %}

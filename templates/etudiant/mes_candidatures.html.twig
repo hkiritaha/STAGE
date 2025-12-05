@@ -1,0 +1,148 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Candidatures - Espace Étudiant{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h1 class="mb-3">
+                    <i class="bi bi-list-check me-2"></i>
+                    Mes Candidatures
+                </h1>
+                <p class="text-muted">Suivez l'état de vos candidatures aux offres de mobilité.</p>
+            </div>
+            <div class="col-auto">
+                <a href="{{ path('app_etudiant_offres') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-briefcase me-2"></i>
+                    Voir les Offres
+                </a>
+            </div>
+        </div>
+
+        {% if candidatures is empty %}
+            <div class="alert alert-info" role="alert">
+                <i class="bi bi-info-circle me-2"></i>
+                Vous n'avez pas encore postulé à aucune offre de mobilité.
+                <a href="{{ path('app_etudiant_offres') }}" class="alert-link">Découvrir les offres disponibles</a>
+            </div>
+        {% else %}
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-warning text-dark">
+                        <div class="card-body text-center">
+                            <i class="bi bi-clock display-4"></i>
+                            <h3 class="card-title">{{ candidatures|filter(c => c.statut == 'En attente')|length }}</h3>
+                            <p class="card-text">En attente</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <i class="bi bi-check-circle display-4"></i>
+                            <h3 class="card-title">{{ candidatures|filter(c => c.statut == 'Acceptée')|length }}</h3>
+                            <p class="card-text">Acceptées</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body text-center">
+                            <i class="bi bi-x-circle display-4"></i>
+                            <h3 class="card-title">{{ candidatures|filter(c => c.statut == 'Refusée')|length }}</h3>
+                            <p class="card-text">Refusées</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications List -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-list me-2"></i>
+                        Historique des Candidatures
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Offre</th>
+                                    <th>Université Partenaire</th>
+                                    <th>Date de Candidature</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for candidature in candidatures %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ candidature.offre.titre }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ candidature.offre.description|slice(0, 100) }}{% if candidature.offre.description|length > 100 %}...{% endif %}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary">
+                                                {{ candidature.offre.universitepartenaire ? candidature.offre.universitepartenaire.nom : 'Non spécifiée' }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <i class="bi bi-calendar me-1"></i>
+                                            {{ candidature.dateCandidature|date('d/m/Y') }}
+                                            <br>
+                                            <small class="text-muted">{{ candidature.dateCandidature|date('H:i') }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge 
+                                                {% if candidature.statut == 'En attente' %}bg-warning text-dark
+                                                {% elseif candidature.statut == 'Acceptée' %}bg-success
+                                                {% elseif candidature.statut == 'Refusée' %}bg-danger
+                                                {% else %}bg-secondary{% endif %}">
+                                                <i class="bi 
+                                                    {% if candidature.statut == 'En attente' %}bi-clock
+                                                    {% elseif candidature.statut == 'Acceptée' %}bi-check-circle
+                                                    {% elseif candidature.statut == 'Refusée' %}bi-x-circle
+                                                    {% else %}bi-question-circle{% endif %} me-1">
+                                                </i>
+                                                {{ candidature.statut }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a href="{{ path('app_offremobilite_show', {'id': candidature.offre.id}) }}" class="btn btn-outline-primary btn-sm">
+                                                    <i class="bi bi-eye me-1"></i>
+                                                    Voir l'offre
+                                                </a>
+                                                {% if candidature.statut == 'En attente' %}
+                                                    <button class="btn btn-outline-warning btn-sm" disabled>
+                                                        <i class="bi bi-hourglass-split me-1"></i>
+                                                        En cours
+                                                    </button>
+                                                {% elseif candidature.statut == 'Acceptée' %}
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check-circle me-1"></i>
+                                                        Félicitations !
+                                                    </span>
+                                                {% elseif candidature.statut == 'Refusée' %}
+                                                    <span class="badge bg-danger">
+                                                        <i class="bi bi-x-circle me-1"></i>
+                                                        Non retenue
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

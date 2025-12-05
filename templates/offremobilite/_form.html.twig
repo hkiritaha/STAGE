@@ -1,0 +1,162 @@
+{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group mb-4">
+                {{ form_label(form.titre, 'Titre de l\'offre *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.titre, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'Ex: Programme d\'échange en Informatique',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.titre) }}
+                <div class="form-text">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Un titre clair et descriptif pour l'offre de mobilité
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group mb-4">
+                {{ form_label(form.description, 'Description détaillée *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.description, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'Décrivez en détail le programme, les conditions, les avantages...',
+                        'rows': '5',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.description) }}
+                <div class="form-text">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Une description complète pour informer les étudiants
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-4">
+                {{ form_label(form.date_limite, 'Date limite de candidature *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.date_limite, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'type': 'date',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.date_limite) }}
+                <div class="form-text">
+                    <i class="bi bi-calendar-event me-1"></i>
+                    Date limite pour soumettre les candidatures
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="form-group mb-4">
+                {{ form_label(form.lien_formulaire, 'Lien du formulaire *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.lien_formulaire, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'https://exemple.com/formulaire',
+                        'type': 'url',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.lien_formulaire) }}
+                <div class="form-text">
+                    <i class="bi bi-link-45deg me-1"></i>
+                    URL directe vers le formulaire de candidature
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group mb-4">
+                {{ form_label(form.universite_partenaire, 'Université partenaire *', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.universite_partenaire, {
+                    'attr': {
+                        'class': 'form-select form-select-lg',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.universite_partenaire) }}
+                <div class="form-text">
+                    <i class="bi bi-building me-1"></i>
+                    Sélectionnez l'université partenaire pour cette offre
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+        <div class="text-muted">
+            <small>
+                <i class="bi bi-asterisk me-1 text-danger"></i>
+                Champs obligatoires
+            </small>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="reset" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Réinitialiser
+            </button>
+            <button type="submit" class="btn btn-success btn-lg">
+                <i class="bi bi-check-circle me-2"></i>
+                {{ button_label|default('Enregistrer') }}
+            </button>
+        </div>
+    </div>
+{{ form_end(form) }}
+
+<!-- Custom CSS -->
+<style>
+.form-control-lg, .form-select-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: 2px solid #e3e6f0;
+    transition: all 0.2s ease;
+}
+
+.form-control-lg:focus, .form-select-lg:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+.form-label {
+    color: #5a5c69;
+    margin-bottom: 0.5rem;
+}
+
+.form-text {
+    color: #858796;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+}
+
+.border-top {
+    border-top: 1px solid #e3e6f0 !important;
+}
+
+textarea.form-control-lg {
+    resize: vertical;
+    min-height: 120px;
+}
+</style>

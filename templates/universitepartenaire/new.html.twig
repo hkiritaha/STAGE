@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Université Partenaire{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="bi bi-building me-2 text-primary"></i>
+                        Créer une nouvelle Université Partenaire
+                    </h1>
+                    <p class="text-muted mb-0">Ajoutez une nouvelle université partenaire pour les programmes de mobilité</p>
+                </div>
+                <a href="{{ path('app_universitepartenaire_index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-globe me-2"></i>
+                        Informations de l'Université Partenaire
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {{ include('universitepartenaire/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Info Card -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="card border-left-info shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Informations importantes
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <ul class="mb-0">
+                                    <li>L'université sera disponible pour les offres de mobilité</li>
+                                    <li>Le site web doit être accessible publiquement</li>
+                                    <li>Le pays sera utilisé pour le filtrage géographique</li>
+                                    <li>Les informations seront visibles par les étudiants</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-lightbulb fa-2x text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-gray-600 {
+    color: #858796 !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+</style>
+{% endblock %}

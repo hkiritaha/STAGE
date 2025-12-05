@@ -1,0 +1,418 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Administrateurs{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="bi bi-shield-lock me-2 text-primary"></i>
+                        Gestion des Administrateurs
+                    </h1>
+                    <p class="text-muted mb-0">Gérez les comptes administrateurs de votre système</p>
+                </div>
+                <a href="{{ path('app_administrateur_new') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Nouvel Administrateur
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Administrateurs
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ administrateurs|length }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-people-fill fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <!-- Flash Messages -->
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+        
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+
+        <!-- Database Fix Warning -->
+        {% if administrateurs is empty %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-exclamation-triangle-fill me-3 fs-1 text-warning"></i>
+                    <div class="flex-grow-1">
+                        <h5 class="alert-heading">Problème de base de données détecté !</h5>
+                        <p class="mb-2">Il semble y avoir un problème avec les rôles des administrateurs dans la base de données.</p>
+                        <div class="d-flex gap-2">
+                            <a href="{{ path('app_fix_database') }}" class="btn btn-warning">
+                                <i class="bi bi-database-check me-2"></i>Corriger la Base de Données
+                            </a>
+                            <a href="{{ path('app_fix_admin_roles') }}" class="btn btn-outline-warning">
+                                <i class="bi bi-wrench me-2"></i>Corriger les Rôles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Main Content Card -->
+        <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-gradient-primary text-white">
+            <h6 class="m-0 font-weight-bold">
+                <i class="bi bi-list-ul me-2"></i>
+                Liste des Administrateurs
+            </h6>
+                            <div class="dropdown">
+                    <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ path('app_administrateur_new') }}">
+                            <i class="bi bi-plus-circle me-2"></i>Ajouter
+                        </a></li>
+                        <li><a class="dropdown-item" href="{{ path('app_fix_admin_roles') }}">
+                            <i class="bi bi-wrench me-2"></i>Corriger les Rôles
+                        </a></li>
+                        <li><a class="dropdown-item" href="{{ path('app_fix_database') }}">
+                            <i class="bi bi-database-check me-2"></i>Corriger la Base
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="bi bi-download me-2"></i>Exporter
+                        </a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped" id="adminTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" class="text-center" style="width: 60px;">
+                                <i class="bi bi-hash"></i>
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-person me-1"></i>Nom Complet
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-envelope me-1"></i>Email
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-shield me-1"></i>Rôles
+                            </th>
+                            <th scope="col" class="text-center" style="width: 200px;">
+                                <i class="bi bi-gear me-1"></i>Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for administrateur in administrateurs %}
+                        <tr>
+                            <td class="text-center">
+                                <span class="badge bg-secondary">{{ administrateur.id }}</span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm me-3">
+                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ administrateur.prenom }} {{ administrateur.nom }}</div>
+                                        <small class="text-muted">ID: {{ administrateur.id }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-envelope me-2 text-muted"></i>
+                                    <a href="mailto:{{ administrateur.email }}" class="text-decoration-none">
+                                        {{ administrateur.email }}
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                {% if administrateur.roles and administrateur.roles|length > 0 %}
+                                    {% for role in administrateur.roles %}
+                                        <span class="badge bg-success me-1">
+                                            <i class="bi bi-shield-check me-1"></i>
+                                            {{ role }}
+                                        </span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-exclamation-triangle me-1"></i>
+                                        Aucun rôle
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a href="{{ path('app_administrateur_show', {'id': administrateur.id}) }}" 
+                                       class="btn btn-outline-info btn-sm" 
+                                       title="Voir les détails">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ path('app_administrateur_edit', {'id': administrateur.id}) }}" 
+                                       class="btn btn-outline-warning btn-sm" 
+                                       title="Modifier">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" 
+                                            class="btn btn-outline-danger btn-sm" 
+                                            title="Supprimer"
+                                            onclick="confirmDelete({{ administrateur.id }}, '{{ administrateur.prenom }} {{ administrateur.nom }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-muted">
+                                    <i class="bi bi-inbox display-4 d-block mb-3"></i>
+                                    <h5>Aucun administrateur trouvé</h5>
+                                    <p>Commencez par ajouter votre premier administrateur</p>
+                                    <a href="{{ path('app_administrateur_new') }}" class="btn btn-primary">
+                                        <i class="bi bi-plus-circle me-2"></i>
+                                        Ajouter un administrateur
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if total_pages is defined and total_pages > 1 %}
+            <nav aria-label="Navigation des pages" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item {{ current_page == 1 ? 'disabled' : '' }}">
+                        <a class="page-link" href="{{ path('app_administrateur_index', {page: current_page - 1}) }}" 
+                           {{ current_page == 1 ? 'tabindex="-1" aria-disabled="true"' : '' }}>
+                            <i class="bi bi-chevron-left"></i>
+                            Précédent
+                        </a>
+                    </li>
+                    
+                    {% for i in 1..total_pages %}
+                        <li class="page-item {{ current_page == i ? 'active' : '' }}">
+                            <a class="page-link" href="{{ path('app_administrateur_index', {page: i}) }}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+                    
+                    <li class="page-item {{ current_page == total_pages ? 'disabled' : '' }}">
+                        <a class="page-link" href="{{ path('app_administrateur_index', {page: current_page + 1}) }}" 
+                           {{ current_page == total_pages ? 'tabindex="-1" aria-disabled="true"' : '' }}>
+                            Suivant
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer l'administrateur <strong id="adminName"></strong> ?</p>
+                <p class="text-danger mb-0">
+                    <i class="bi bi-exclamation-circle me-1"></i>
+                    Cette action est irréversible !
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-2"></i>Annuler
+                </button>
+                <form id="deleteForm" method="post" style="display: inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ 'PLACEHOLDER') }}" id="csrfToken">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0,123,255,0.1);
+}
+
+.btn-group .btn {
+    margin: 0 2px;
+}
+
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-gray-300 {
+    color: #dddfeb !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.card-header {
+    border-bottom: 1px solid #e3e6f0;
+}
+
+#searchInput {
+    border-radius: 25px;
+    border: 2px solid #e3e6f0;
+    padding: 12px 20px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    outline: none;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.badge {
+    font-size: 0.75em;
+    padding: 0.5em 0.75em;
+}
+
+.btn-group .btn {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-group .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+</style>
+
+<!-- JavaScript for Delete Confirmation and Enhanced Functionality -->
+<script>
+function confirmDelete(adminId, adminName) {
+    document.getElementById('adminName').textContent = adminName;
+    document.getElementById('deleteForm').action = '{{ path('app_administrateur_delete', {'id': 'PLACEHOLDER'}) }}'.replace('PLACEHOLDER', adminId);
+    
+    // Update CSRF token
+    const csrfToken = document.getElementById('csrfToken');
+    csrfToken.value = '{{ csrf_token('delete') }}' + adminId;
+    
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    deleteModal.show();
+}
+
+// Initialize tooltips and enhanced functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // Add search functionality
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.className = 'form-control mb-3';
+    searchInput.placeholder = '🔍 Rechercher un administrateur...';
+    searchInput.id = 'searchInput';
+    
+    const table = document.getElementById('adminTable');
+    table.parentNode.insertBefore(searchInput, table);
+    
+    // Search functionality
+    searchInput.addEventListener('keyup', function() {
+        const searchTerm = this.value.toLowerCase();
+        const rows = table.querySelectorAll('tbody tr');
+        
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            if (text.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+    
+    // Add row hover effects
+    const tbody = table.querySelector('tbody');
+    tbody.addEventListener('mouseover', function(e) {
+        if (e.target.closest('tr')) {
+            e.target.closest('tr').style.transform = 'scale(1.01)';
+            e.target.closest('tr').style.transition = 'transform 0.2s ease';
+        }
+    });
+    
+    tbody.addEventListener('mouseout', function(e) {
+        if (e.target.closest('tr')) {
+            e.target.closest('tr').style.transform = 'scale(1)';
+        }
+    });
+});
+</script>
+{% endblock %}

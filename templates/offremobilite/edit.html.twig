@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'Offre de Mobilité{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="bi bi-pencil-square me-2 text-warning"></i>
+                        Modifier l'Offre de Mobilité
+                    </h1>
+                    <p class="text-muted mb-0">Modifiez les détails de l'offre de mobilité</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_offremobilite_show', {'id': offremobilite.id}) }}" class="btn btn-outline-info">
+                        <i class="bi bi-eye me-2"></i>
+                        Voir les détails
+                    </a>
+                    <a href="{{ path('app_offremobilite_index') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow border-0">
+                <div class="card-header bg-gradient-warning text-dark py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-edit me-2"></i>
+                        Modifier les Informations
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {{ include('offremobilite/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Info Card -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-10">
+            <div class="card border-left-warning shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                <i class="bi bi-clock-history me-1"></i>
+                                Informations actuelles
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <strong>Titre:</strong> {{ offremobilite.titre }}<br>
+                                        <strong>Date limite:</strong> {{ offremobilite.dateLimite ? offremobilite.dateLimite|date('d/m/Y') : 'Non définie' }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Université:</strong> {{ offremobilite.universitepartenaire ? offremobilite.universitepartenaire.nom : 'Non spécifiée' }}<br>
+                                        <strong>ID:</strong> #{{ offremobilite.id }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-briefcase fa-2x text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="text-muted">
+                            <small>
+                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                Les modifications seront appliquées immédiatement
+                            </small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{{ path('app_offremobilite_show', {'id': offremobilite.id}) }}" class="btn btn-outline-info btn-sm">
+                                <i class="bi bi-eye me-1"></i>
+                                Aperçu
+                            </a>
+                            {{ include('offremobilite/_delete_form.html.twig') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #f6c23e 0%, #e83e8c 100%);
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-gray-600 {
+    color: #858796 !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+</style>
+{% endblock %}
